@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /orcamento/
+
+Sitemap: https://[DOMINIO]/sitemap.xml

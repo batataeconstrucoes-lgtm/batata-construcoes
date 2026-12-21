@@ -1,6 +1,9 @@
 /* Batata Construções: tokens de marca.
    Fonte única de cores e fontes para site/ e app/. Trocar aqui muda tudo. */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap");
+/* Fontes (Google Fonts) NÃO são importadas aqui, para não bloquear a renderização. Quem usar estas variáveis
+   carrega no <head>:
+   https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap
+   (o app offline usa as fontes de sistema do fallback). */
 
 :root {
   /* Paleta */
