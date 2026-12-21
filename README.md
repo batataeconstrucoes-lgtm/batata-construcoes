@@ -43,8 +43,8 @@ bash scripts/publicar.sh
 ```
 
 Ele envia o código para o GitHub (`main`), monta `_site/` e publica na branch `gh-pages`, que o GitHub Pages
-serve. O `gh` deste Mac tem duas contas; o script troca para `batataeconstrucoes-lgtm` só durante o envio e
-volta para a conta anterior.
+serve. Usa **somente** a conta `batataeconstrucoes-lgtm` (token só para o envio); não troca nem usa nenhuma outra
+conta do Mac.
 
 > Deploy automático a cada push (GitHub Actions) está pronto em `scripts/github-actions/deploy.yml`, mas
 > precisa da permissão `workflow` no gh (`gh auth refresh -s workflow`). Opcional.
