@@ -1,0 +1,31 @@
+categoria;servico;unidade;modalidade;minimo;sugerido;maximo;observacao;fonte
+Diárias e hora;Diária de pedreiro (8h);dia;diaria;250;320;380;Só mão de obra. Referência SINAPI RS out/2026 = R$ 336,92;Lar Pontual (base SINAPI) / Workfly POA / Cidesp
+Diárias e hora;Diária de ajudante/servente (8h);dia;diaria;120;150;190;Somar à diária do pedreiro quando houver ajudante;Workfly POA / Cidesp / Catraca Livre
+Diárias e hora;Hora técnica (serviços pequenos);hora;hora;50;80;150;Usar para consertos rápidos;Lar Pontual (encanador)
+Diárias e hora;Visita técnica / orçamento;visita;unidade;0;80;150;Abater do valor se o cliente fechar;Lar Pontual
+Diárias e hora;Atendimento mínimo (meia diária);serviço;unidade;150;180;200;DEFINIR COM BATATA;—
+Piso;Remoção de piso cerâmico/porcelanato;m²;m2;20;35;50;Entulho à parte;Pisobarato / Monitor do Mercado
+Piso;Contrapiso / regularização;m²;m2;30;45;60;Varia com espessura e caimento;Workfly POA / Chamaopro POA / Lar Pontual
+Piso;Assentamento cerâmica até 60x60;m²;m2;35;50;70;Argamassa e rejunte à parte;Chamaopro POA / Reforme Construa / Freelans
+Piso;Assentamento porcelanato 60x60 a 60x120 / retificado;m²;m2;50;70;90;;Reforme Construa / Chamaopro POA
+Piso;Assentamento grande formato (acima de 90x90);m²;m2;80;105;130;;Reforme Construa
+Piso;Adicional diagonal / espinha de peixe;m²;m2;20;25;30;Somar ao assentamento padrão;Reforme Construa
+Piso;Instalação de piso vinílico ou laminado;m²;m2;15;30;40;;Chamaopro POA / Obra Fácil
+Piso;Rodapé (assentamento);m linear;metro;0;0;0;DEFINIR COM BATATA;—
+Alvenaria e reboco;Demolição de parede de alvenaria;m²;m2;50;65;84;Entulho à parte;Lar Pontual
+Alvenaria e reboco;Remoção de azulejo;m²;m2;30;40;55;Referência SP: R$ 35,71 de mão de obra;Lar Pontual
+Alvenaria e reboco;Alvenaria de vedação (levantar parede);m²;m2;50;70;90;;Cobrar Bem / Lar Pontual / Freelans
+Alvenaria e reboco;Chapisco + reboco interno;m²;m2;30;45;60;;Workfly POA / Construcao.com.br / Cidesp
+Alvenaria e reboco;Reboco externo / fachada;m²;m2;45;65;100;Altura e andaime encarecem;Cobrar Bem
+Alvenaria e reboco;Revestimento de parede (azulejo);m²;m2;40;60;90;;Freelans
+Hidráulica;Ponto hidráulico novo (água ou esgoto);ponto;unidade;150;250;350;;Lar Pontual
+Hidráulica;Troca de torneira ou sifão;unidade;unidade;52;80;90;Considerar o atendimento mínimo;Lar Pontual
+Hidráulica;Instalação de vaso sanitário;unidade;unidade;155;210;265;;Lar Pontual
+Hidráulica;Instalação de chuveiro;unidade;unidade;100;150;220;;Lar Pontual
+Hidráulica;Desentupimento de esgoto residencial;serviço;unidade;180;280;450;;Lar Pontual
+Hidráulica;Caça-vazamento (diagnóstico);serviço;unidade;150;250;400;;Lar Pontual
+Hidráulica;Instalação de caixa d'água;unidade;unidade;500;800;1000;Uma só referência (SP R$ 817). CONFIRMAR COM BATATA;Lar Pontual
+Empreitadas (referência);Reforma de banheiro pequeno (mão de obra);obra;empreitada;4000;6000;9000;Demolição + alvenaria + revestimento + acabamento básico. Louças e metais à parte;Catraca Livre
+Empreitadas (referência);Revestimento de banheiro ~20 m² (piso+parede, com retirada);obra;empreitada;3200;5000;7000;Impermeabilização à parte;Canal Rural
+Extras;Caçamba de entulho (repasse);caçamba;unidade;300;500;900;Repasse ao cliente;Monitor do Mercado
+Extras;Acréscimo: andar alto sem elevador / urgência / fim de semana;percentual;percentual;10;15;20;Aplicar sobre a mão de obra;Monitor do Mercado / Catraca Livre
