@@ -5,7 +5,7 @@ site institucional, app de orçamentos (PWA offline), marca e conteúdo.
 
 | Pasta | O que tem |
 |---|---|
-| `marca/` | Logos (3 propostas), `tokens.css`, `logo-ativo.svg`, manual de marca, templates de post, `previa.html` |
+| `marca/` | Logo provisório, ícones, `og.png`, `tokens.css` (cores e fontes), `LOGO.md` (como trocar) |
 | `site/` | Site one-page, publicado na raiz do domínio |
 | `app/` | PWA de orçamentos, publicado em `/orcamento/` |
 | `conteudo/` | Textos do site, Instagram, Perfil da Empresa no Google, mensagens de WhatsApp |
@@ -24,7 +24,13 @@ python3 -m http.server 8080 -d _site
 ```
 
 Abra `http://localhost:8080` (site) e `http://localhost:8080/orcamento/` (app).
-O service worker só funciona em `localhost` ou HTTPS.
+O service worker só funciona em `localhost` ou HTTPS. No celular, use o endereço publicado (HTTPS).
+
+Testes do app (cálculo, PDF, seed e service worker):
+
+```bash
+node --test "app/tests/*.test.js"
+```
 
 ## Publicar (deploy automático)
 Cada push na `main` dispara `.github/workflows/deploy.yml`, que monta `_site/` e publica no **GitHub Pages**
@@ -47,12 +53,12 @@ Cada push na `main` dispara `.github/workflows/deploy.yml`, que monta `_site/` e
 > caminhos relativos para funcionar nos dois cenários.
 
 ### Domínio próprio (depois de registrar no registro.br)
-O passo a passo do DNS está em `PENDENCIAS.md`, item 2. Resumo: crie o arquivo `CNAME` na raiz do repositório com
+O passo a passo do DNS está em `PENDENCIAS.md`, item 7. Resumo: crie o arquivo `CNAME` na raiz do repositório com
 `batataconstrucoes.com.br`, configure o DNS no registro.br e marque "Enforce HTTPS" em Settings → Pages.
 
 ## Atualizar
-- **Trocar o logo:** substitua `marca/logo-ativo.svg` e `marca/icone-ativo.svg` (e regenere os ícones). Cores e
-  fontes ficam em `marca/tokens.css`.
+- **Trocar o logo:** o atual é provisório. Substitua os arquivos listados em `marca/LOGO.md` (mesmos nomes) e
+  aumente `CACHE` em `app/sw.js`. Cores ficam em `marca/tokens.css`.
 - **Fotos de obras:** coloque em `site/img/obras/` e troque os placeholders `[FOTO OBRA N]` no `site/index.html`.
 - **Tabela de preços inicial:** edite `dados/tabela-precos-referencia-poa-2026.csv` e rode
   `node scripts/gerar-seed.mjs`. Os preços que o Batata já salvou no celular continuam valendo.

@@ -28,7 +28,7 @@ p { margin: 0 0 .75rem; }
 .tela.com-rodape { padding-bottom: 140px; }
 .topo { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .topo img { height: 40px; width: auto; }
-.topo h1 { margin: 0; flex: 1; }
+.topo h1 { margin: 0; flex: 1; white-space: nowrap; font-size: clamp(1.35rem, 6vw, 1.9rem); }
 .voltar { min-height: 56px; min-width: 56px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--c-grafite); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0 8px 0 0; }
 
 /* Botões: sempre >= 56px de altura */

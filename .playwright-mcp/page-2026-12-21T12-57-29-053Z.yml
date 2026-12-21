@@ -1,0 +1,16 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - paragraph [ref=e3]: Abrindo...
+  - navigation "Menu" [ref=e4]:
+    - link "Início" [ref=e5] [cursor=pointer]:
+      - /url: "#/"
+      - generic [aria-hidden] [ref=e6]: ⌂
+      - text: Início
+    - link "Preços" [ref=e7] [cursor=pointer]:
+      - /url: "#/tabela"
+      - generic [aria-hidden] [ref=e8]: R$
+      - text: Preços
+    - link "Configurações" [ref=e9] [cursor=pointer]:
+      - /url: "#/config"
+      - generic [aria-hidden] [ref=e10]: ⚙
+      - text: Configurações

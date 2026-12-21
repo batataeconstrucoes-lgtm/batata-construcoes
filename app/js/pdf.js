@@ -151,7 +151,13 @@ function linhaSubtotal(fl, rotulo, valor) {
 function qtdTexto(it) {
   const mod = MODALIDADES[it.modalidade] || {};
   if (it.modalidade === "percentual") return `${numero(it.preco)} %`;
-  return `${numero(quantidadeItem(it))} ${it.unidade || mod.unidade || ""}`.trim();
+  const q = quantidadeItem(it);
+  return `${numero(q)} ${plural(it.unidade || mod.unidade || "", q)}`.trim();
+}
+
+// "2 dia" -> "2 dias", "3 ponto" -> "3 pontos"; abreviações (m², m, h, un) ficam como estão.
+export function plural(unidade, q) {
+  return q > 1 && /^[a-zà-ú]{3,}$/i.test(unidade) && /[aeiouáéíóúâêôãõ]$/i.test(unidade) ? unidade + "s" : unidade;
 }
 
 /** Modelo do PDF do orçamento. logo = {jpeg,w,h} | null. */

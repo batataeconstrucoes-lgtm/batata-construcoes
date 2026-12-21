@@ -1,6 +1,6 @@
 // Service worker: guarda tudo na primeira abertura para o app funcionar sem internet.
 // Ao mudar qualquer arquivo do app, aumente o número em CACHE.
-const CACHE = "orc-v1";
+const CACHE = "orc-v2";
 const FONTES = "orc-fontes";
 
 const ARQUIVOS = [
