@@ -46,10 +46,10 @@
 ## Placeholders a preencher
 | Placeholder | Onde aparece | Quem fornece |
 |---|---|---|
-| `[WHATSAPP]` (só números, ex. `5551999999999`) / `[TELEFONE]` | site (botões, contato, JSON-LD), conteúdo | Batata |
+| ~~`[WHATSAPP]` / `[TELEFONE]`~~ | feito: (51) 8616-4015 no site e no app (conteúdo ainda usa o placeholder) | — |
 | `[CNPJ]` | site (rodapé, JSON-LD); no app, em Configurações | MEI |
-| `[EMAIL]` | site (contato, JSON-LD), Perfil no Google | Rafael |
-| `[DOMINIO]` | site (canonical, Open Graph, JSON-LD, sitemap, robots) | Rafael |
+| ~~`[EMAIL]`~~ | feito: batataeconstrucoes@gmail.com | — |
+| `[DOMINIO]` | hoje usa o endereço do GitHub Pages; trocar quando houver domínio | Rafael |
 | `[INSTAGRAM]` | site (galeria, contato, JSON-LD), conteúdo | Rafael |
 | `[LINK GOOGLE PERFIL]` / `[LINK AVALIACAO]` | site (JSON-LD), mensagens de WhatsApp | Rafael, depois do Perfil |
 | `[PRAZO GARANTIA]` | site (Como funciona, FAQ), conteúdo; no app, em Configurações | Batata |

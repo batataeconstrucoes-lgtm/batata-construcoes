@@ -4,3 +4,4 @@ node_modules/
 ._*
 *.log
 .claude/settings.local.json
+.playwright-mcp/

@@ -11,13 +11,13 @@ export const CONFIG_PADRAO = {
   id: "config",
   nome: "Batata Construções",
   cnpj: "",
-  telefone: "",
+  telefone: "(51) 8616-4015",
   whatsapp: "",
-  email: "",
+  email: "batataeconstrucoes@gmail.com",
   cidade: "Porto Alegre/RS",
   pix: "",
   logoDataUrl: "",
-  garantia: "Garantia de 90 dias sobre o serviço executado, contra defeitos de execução.",
+  garantia: "Garantia legal de 90 dias sobre o serviço executado, contra defeitos de execução (Código de Defesa do Consumidor).",
   condicoes: "Materiais não descritos neste orçamento ficam por conta do cliente. Mudanças no serviço combinadas na obra podem alterar o valor.",
   numeracaoInicial: 1,
   validadeDias: 15,
@@ -105,7 +105,10 @@ export async function salvarVarios(store, lista, manter = false) {
 
 export async function obterConfig() {
   const c = await obter("config", "config");
-  return { ...CONFIG_PADRAO, ...(c || {}) };
+  const cfg = { ...CONFIG_PADRAO, ...(c || {}) };
+  // Dados da empresa que ainda estão vazios no aparelho recebem o padrão.
+  for (const k of ["nome", "telefone", "email", "cidade"]) if (!cfg[k]) cfg[k] = CONFIG_PADRAO[k];
+  return cfg;
 }
 export const salvarConfig = (c) => salvar("config", { ...c, id: "config" });
 
