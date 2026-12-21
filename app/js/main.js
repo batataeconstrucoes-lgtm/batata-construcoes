@@ -23,6 +23,8 @@ function rota() {
 
 async function mostrar() {
   const meu = ++token;
+  // Termina de salvar o orçamento aberto antes de trocar de tela (a lista do início já vem atualizada).
+  if (window.antesDeSair) { try { await window.antesDeSair(); } catch (e) { console.error(e); } window.antesDeSair = null; }
   const r = rota();
   document.body.classList.toggle("sem-nav", !!r.semNav);
   document.querySelectorAll("#nav a").forEach((a) => {

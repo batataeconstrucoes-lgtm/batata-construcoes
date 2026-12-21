@@ -31,8 +31,24 @@ export async function montar({ id }) {
     }
   }
 
-  const gravar = debounce(async () => { await salvar("orcamentos", orc); if (!existe) history.replaceState(null, "", `#/orc/${orc.id}`); existe = true; }, 500);
-  const mudou = () => { atualizarTotal(); gravar(); };
+  // Salva sozinho meio segundo depois de cada mudança e, sem esperar, ao sair da tela ou fechar o app.
+  let sujo = false;
+  const gravar = debounce(async () => {
+    sujo = false;
+    await salvar("orcamentos", orc);
+    if (!existe && location.hash === "#/orc/novo") history.replaceState(null, "", `#/orc/${orc.id}`);
+    existe = true;
+  }, 500);
+  const mudou = () => { sujo = true; atualizarTotal(); gravar(); };
+  const salvarJa = () => (sujo ? gravar.agora() : Promise.resolve());
+  const aoEsconder = () => { if (document.visibilityState === "hidden") salvarJa(); };
+  document.addEventListener("visibilitychange", aoEsconder);
+  window.addEventListener("pagehide", salvarJa);
+  window.antesDeSair = () => {
+    document.removeEventListener("visibilitychange", aoEsconder);
+    window.removeEventListener("pagehide", salvarJa);
+    return salvarJa();
+  };
 
   const campo = (rot, el, dica) => h("label", { class: "campo" }, h("span", null, rot), el, dica && h("small", null, dica));
   const texto = (obj, k, extra = {}) => {
