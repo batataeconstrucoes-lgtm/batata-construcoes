@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
-# Publica o site e o app no GitHub Pages (branch gh-pages).
+# Publica tudo: envia o código (main) e o site montado (gh-pages) para o GitHub.
 # Uso: bash scripts/publicar.sh
-# Monta _site/ (site na raiz, app em /orcamento/) e envia para a branch gh-pages do repositório.
+# Troca temporariamente o gh para a conta do Batata e volta para a conta anterior no fim.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 USUARIO="batataeconstrucoes-lgtm"
-REPO="https://${USUARIO}@github.com/${USUARIO}/batata-construcoes.git"
+REPO="https://github.com/${USUARIO}/batata-construcoes.git"
 
+ANTERIOR="$(gh api user --jq .login 2>/dev/null || true)"
+voltar() { [ -n "$ANTERIOR" ] && [ "$ANTERIOR" != "$USUARIO" ] && gh auth switch -h github.com -u "$ANTERIOR" >/dev/null 2>&1 || true; }
+trap voltar EXIT
+[ "$ANTERIOR" != "$USUARIO" ] && gh auth switch -h github.com -u "$USUARIO" >/dev/null
+
+# 1) Código
+git push -q origin main
+
+# 2) Site + app (GitHub Pages lê a branch gh-pages)
 bash scripts/montar-site.sh
 cd _site
 rm -rf .git
 git init -q -b gh-pages
-git config credential.https://github.com.username "$USUARIO"
 git add -A
 git -c user.name="Batata Construções" -c user.email="${USUARIO}@users.noreply.github.com" \
   commit -q -m "Publicação $(date '+%d/%m/%Y %H:%M')"

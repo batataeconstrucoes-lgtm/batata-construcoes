@@ -32,29 +32,27 @@ Testes do app (cálculo, PDF, seed e service worker):
 node --test "app/tests/*.test.js"
 ```
 
-## Publicar (deploy automático)
-Cada push na `main` dispara `.github/workflows/deploy.yml`, que monta `_site/` e publica no **GitHub Pages**
-(gratuito). A configuração, feita uma única vez:
+## Publicar
+Site: https://batataeconstrucoes-lgtm.github.io/batata-construcoes/
+App: https://batataeconstrucoes-lgtm.github.io/batata-construcoes/orcamento/
 
-1. Crie um repositório no GitHub (ex.: `batata-construcoes`). Pode ser público; repositório privado com Pages
-   exige plano pago.
-2. Na pasta do projeto:
-   ```bash
-   git remote add origin https://github.com/SEU-USUARIO/batata-construcoes.git
-   ```
-   ```bash
-   git push -u origin main
-   ```
-3. No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Aguarde a action "Deploy" terminar (aba **Actions**). O endereço fica
-   `https://SEU-USUARIO.github.io/batata-construcoes/`.
+Depois de qualquer mudança (commit feito), um comando publica tudo:
 
-> Enquanto não houver domínio próprio, o site fica em um subcaminho (`/batata-construcoes/`). Site e app usam
-> caminhos relativos para funcionar nos dois cenários.
+```bash
+bash scripts/publicar.sh
+```
+
+Ele envia o código para o GitHub (`main`), monta `_site/` e publica na branch `gh-pages`, que o GitHub Pages
+serve. O `gh` deste Mac tem duas contas; o script troca para `batataeconstrucoes-lgtm` só durante o envio e
+volta para a conta anterior.
+
+> Deploy automático a cada push (GitHub Actions) está pronto em `scripts/github-actions/deploy.yml`, mas
+> precisa da permissão `workflow` no gh (`gh auth refresh -s workflow`). Opcional.
 
 ### Domínio próprio (depois de registrar no registro.br)
-O passo a passo do DNS está em `PENDENCIAS.md`, item 7. Resumo: crie o arquivo `CNAME` na raiz do repositório com
-`batataconstrucoes.com.br`, configure o DNS no registro.br e marque "Enforce HTTPS" em Settings → Pages.
+O passo a passo do DNS está em `PENDENCIAS.md`. Resumo: crie o arquivo `CNAME` na raiz do repositório com
+`batataconstrucoes.com.br`, rode `bash scripts/publicar.sh`, configure o DNS no registro.br e marque
+"Enforce HTTPS" em Settings → Pages.
 
 ## Atualizar
 - **Trocar o logo:** o atual é provisório. Substitua os arquivos listados em `marca/LOGO.md` (mesmos nomes) e
@@ -62,7 +60,7 @@ O passo a passo do DNS está em `PENDENCIAS.md`, item 7. Resumo: crie o arquivo 
 - **Fotos de obras:** coloque em `site/img/obras/` e troque os placeholders `[FOTO OBRA N]` no `site/index.html`.
 - **Tabela de preços inicial:** edite `dados/tabela-precos-referencia-poa-2026.csv` e rode
   `node scripts/gerar-seed.mjs`. Os preços que o Batata já salvou no celular continuam valendo.
-- **Nova versão do app:** a cada deploy o service worker detecta a mudança e o app oferece "Atualizar".
+- **Nova versão do app:** aumente `CACHE` em `app/sw.js` e publique; o app oferece "Atualizar".
 
 ## Equipe de agentes (Claude Code)
 Os subagentes ficam em `.claude/agents/`: `marca-design`, `web-dev`, `app-dev`, `conteudo-seo` e `qa`.

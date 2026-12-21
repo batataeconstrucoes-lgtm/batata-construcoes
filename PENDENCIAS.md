@@ -4,8 +4,8 @@
 > reais ou de ações que só o Rafael (ou o Batata) pode fazer.
 
 ## O que só o Rafael faz (em ordem sugerida)
-- [ ] **1. Publicar:** criar o repositório no GitHub, dar push e ativar o Pages (passo a passo no `README.md`).
-      Sem isso o app não abre no celular, porque o modo offline e o compartilhamento exigem HTTPS.
+- [x] **1. Publicar:** feito em 21/12/2026. Site: https://batataeconstrucoes-lgtm.github.io/batata-construcoes/
+      · App: https://batataeconstrucoes-lgtm.github.io/batata-construcoes/orcamento/
 - [ ] **2. MEI:** abrir o MEI do Batata com CNAE de obras e reformas (ex.: 4399-1/03 obras de alvenaria,
       4330-4/05 aplicação de revestimentos, 4322-3/01 instalações hidráulicas; confira no Portal do Empreendedor
       quais ocupações o MEI permite) → preencher o `[CNPJ]` no site e nas Configurações do app.
@@ -22,10 +22,10 @@
   2. Crie 4 registros **A** para o domínio raiz (`@`): `185.199.108.153`, `185.199.109.153`,
      `185.199.110.153`, `185.199.111.153`.
   3. Crie um **CNAME** `www` → `SEU-USUARIO.github.io`.
-  4. No repositório, crie o arquivo `CNAME` na raiz com `batataconstrucoes.com.br` e faça push.
+  4. No repositório, crie o arquivo `CNAME` na raiz com `batataconstrucoes.com.br` e rode `bash scripts/publicar.sh`.
   5. GitHub → Settings → Pages → Custom domain → informe o domínio → marque **Enforce HTTPS** (até 24h).
-  6. Troque `[DOMINIO]` em `site/index.html`, `site/sitemap.xml` e `site/robots.txt` e faça push.
-- [ ] **8. E-mail:** criar o Gmail (gratuito) ou o Google Workspace com o domínio (pago, opcional).
+  6. Troque `[DOMINIO]` em `site/index.html`, `site/sitemap.xml` e `site/robots.txt` e publique de novo.
+- [x] **8. E-mail:** Gmail criado (trocar `[EMAIL]` no site).
 - [ ] **9. Instagram profissional e Perfil da Empresa no Google:** exigem verificação humana. Textos prontos em
       `conteudo/instagram.md` e `conteudo/google-perfil.md`. No Google, "atendo no local do cliente", **sem**
       endereço público. Escolher o @ entre as 3 opções.

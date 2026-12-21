@@ -1,0 +1,27 @@
+- generic [ref=e1]:
+  - main [active] [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - img "Batata Construções"
+      - generic [ref=e5]:
+        - strong [ref=e6]: Faltam os dados da empresa.
+        - paragraph [ref=e7]: Coloque telefone e CNPJ para aparecerem no PDF.
+        - link "Abrir configurações" [ref=e8] [cursor=pointer]:
+          - /url: "#/config"
+      - link "+ Novo orçamento" [ref=e9] [cursor=pointer]:
+        - /url: "#/orc/novo"
+      - heading "Orçamentos recentes" [level=2] [ref=e10]
+      - paragraph [ref=e11]: Nenhum orçamento ainda. Toque em "Novo orçamento" para começar.
+  - navigation "Menu" [ref=e12]:
+    - link "Início" [ref=e13] [cursor=pointer]:
+      - /url: "#/"
+      - generic [aria-hidden] [ref=e14]: ⌂
+      - text: Início
+    - link "Preços" [ref=e15] [cursor=pointer]:
+      - /url: "#/tabela"
+      - generic [aria-hidden] [ref=e16]: R$
+      - text: Preços
+    - link "Configurações" [ref=e17] [cursor=pointer]:
+      - /url: "#/config"
+      - generic [aria-hidden] [ref=e18]: ⚙
+      - text: Configurações
