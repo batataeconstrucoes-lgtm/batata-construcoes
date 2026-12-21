@@ -69,6 +69,11 @@ export async function montar({ id, modo }) {
       h("h1", null, recibo ? "Recibo" : "Prévia do PDF")),
     h("p", { class: "suave" }, "É assim que o cliente vai receber."),
     extra,
+    h("button", { class: "btn sec", type: "button", style: "margin:0 0 12px;width:100%", onclick: async () => {
+      const r = await compartilharArquivo(blob, nomeArq, "application/pdf", nomeArq, "");
+      aviso(r === "compartilhado" ? "Pronto. Se escolheu o Drive, o PDF está na pasta Orcamentos."
+        : r === "cancelado" ? "Cancelado." : "Este aparelho não abriu o Drive. Salvei o PDF no aparelho.", 5000);
+    } }, "Guardar PDF no Google Drive"),
     pagsEl,
     h("div", { class: "rodape-total centro" },
       h("button", { class: "btn", type: "button", style: "flex:1", onclick: enviar }, "Mandar no WhatsApp"),

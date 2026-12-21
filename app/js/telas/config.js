@@ -1,5 +1,5 @@
 // Tela 5: Configurações (empresa, logo, textos padrão, numeração e backup).
-import { h, aviso, confirmar, baixar } from "../util.js";
+import { h, aviso, confirmar, baixar, compartilharArquivo } from "../util.js";
 import { obterConfig, salvarConfig } from "../db.js";
 import { prepararLogo } from "../fotos.js";
 import { exportarBackup, importarBackup } from "../backup.js";
@@ -88,7 +88,7 @@ export async function montar() {
       return c;
     })(), "Arredondar o total para R$ 5 nos novos orçamentos"),
     h("h2", { class: "secao" }, "Cópia de segurança"),
-    h("p", null, "Os orçamentos ficam só neste celular. Salve uma cópia de vez em quando e guarde o arquivo no WhatsApp, e-mail ou Google Drive."),
+    h("p", null, "Os orçamentos ficam só neste celular. Toque em \"Guardar cópia no Google Drive\", escolha Drive e a pasta Orcamentos."),
     ultimo,
     h("div", { class: "linha-btn" },
       h("button", { class: "btn", type: "button", onclick: async () => {
@@ -97,6 +97,14 @@ export async function montar() {
         cfg = await obterConfig(); mostrarUltimo();
         aviso("Cópia salva no aparelho.");
       } }, "Salvar cópia agora"),
+      h("button", { class: "btn sec", type: "button", onclick: async () => {
+        const { blob, nome } = await exportarBackup();
+        const r = await compartilharArquivo(blob, nome, "application/json", "Cópia dos orçamentos",
+          "Cópia de segurança dos orçamentos da Batata Construções");
+        cfg = await obterConfig(); mostrarUltimo();
+        aviso(r === "compartilhado" ? "Pronto. Se escolheu o Drive, a cópia está na pasta Orcamentos."
+          : r === "cancelado" ? "Cancelado." : "Este aparelho não abriu o Drive. Salvei a cópia no aparelho.", 5000);
+      } }, "Guardar cópia no Google Drive"),
       h("button", { class: "btn sec", type: "button", onclick: () => arqBackup.click() }, "Trazer cópia de um arquivo")),
     arqBackup);
   return raiz;
