@@ -15,6 +15,7 @@ cp -R marca/. _site/marca/
 # Remove arquivos que não devem ir para o ar
 find _site -name '.gitkeep' -delete
 rm -rf _site/orcamento/tests _site/orcamento/scripts
+rm -f _site/orcamento/package.json
 touch _site/.nojekyll
 
 echo "Montado em _site/ ($(find _site -type f | wc -l | tr -d ' ') arquivos)"
