@@ -14,10 +14,12 @@ Mantenedor: Rafael.
 - O usuário final (Batata) tem pouca intimidade com tecnologia: botões grandes, poucas telas, texto claro.
 
 ## Decisões técnicas
-- Sem build obrigatório: HTML/CSS/JS puros. Bibliotecas de terceiros ficam versionadas em `app/vendor/`
-  (Dexie, jsPDF), sem CDN, para o app funcionar offline.
-- Marca trocável em um só lugar: variáveis CSS em `marca/tokens.css` e o logo ativo em `marca/logo-ativo.svg`.
-  Até o Rafael escolher, o logo ativo é a **proposta 1**.
+- Sem build obrigatório e **sem bibliotecas de terceiros** (nada de npm, CDN ou download): HTML/CSS/JS puros.
+  O app usa IndexedDB nativo (wrapper próprio) e um gerador de PDF próprio, para funcionar offline e não depender
+  de nada externo.
+- Marca trocável em um só lugar: variáveis CSS em `marca/tokens.css` e os arquivos listados em `marca/LOGO.md`.
+  O logo atual é **provisório** (casa minimalista); o definitivo será feito à parte. Nunca embutir o logo no código:
+  sempre referenciar os arquivos de `marca/`.
 - Deploy: GitHub Pages via GitHub Actions a cada push na `main`. `site/` vira a raiz e `app/` vira `/orcamento/`
   (ver `.github/workflows/deploy.yml`). Por isso todo caminho dentro do app é **relativo**.
 - Testes de QA: viewport 375px, modo offline, geração do PDF, acessibilidade e Lighthouse mobile ≥ 90.

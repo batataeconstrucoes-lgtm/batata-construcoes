@@ -13,7 +13,7 @@
 ## Decisões
 - **Host:** GitHub Pages via Actions (gratuito, sem conta extra além do GitHub).
 - **Sem build:** HTML/CSS/JS puros; o único "build" é o `scripts/montar-site.sh`, que copia as pastas para `_site/`.
-- **App:** vanilla JS com módulos ES, Dexie (IndexedDB) e jsPDF versionados em `app/vendor/`.
+- **App:** vanilla JS com módulos ES, IndexedDB nativo e gerador de PDF próprio, sem bibliotecas de terceiros.
 - **Marca trocável:** `marca/tokens.css` e `marca/logo-ativo.svg`.
 
 ## Custo de uso (plano Pro)

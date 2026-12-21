@@ -24,7 +24,7 @@ Você é o desenvolvedor web do site da **Batata Construções**. Leia `CLAUDE.m
   "Olá, vim pelo site e quero um orçamento" codificada na URL.
 - SEO local: `<title>` e description com "pedreiro / reformas / piso em Porto Alegre"; JSON-LD
   `HomeAndConstructionBusiness` com `areaServed` Porto Alegre e placeholders para telefone e CNPJ; Open Graph
-  (imagem `og.png` 1200x630 gerada a partir da marca); canonical `https://[DOMINIO]/`; favicon.
+  (imagem `marca/og.png`, já pronta); canonical `https://[DOMINIO]/`; favicon (`marca/icones/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`).
 - Link discreto "Área do Batata" no rodapé → `orcamento/` (relativo).
 - Performance: sem JS bloqueante, fontes com `display=swap` e preconnect, imagens com width/height e `loading="lazy"`.
 - Acessibilidade: contraste AA, foco visível, `alt` em tudo, rótulos nos botões só com ícone.
