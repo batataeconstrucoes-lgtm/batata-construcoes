@@ -30,6 +30,13 @@ h3 { font-size: 1.5rem; }
   background-image: linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px);
   background-size: 60px 60px; background-position: -2px -2px; }
 .hero h1 { max-width: 14em; }
+.hero-grade { display: grid; gap: 32px; align-items: center; }
+.planta { display: none; color: rgba(255,255,255,.85); width: 100%; max-width: 380px; justify-self: end; }
+.planta .cota path { fill: none; stroke: var(--cor-batata); stroke-width: 2; }
+.planta .cota text { fill: var(--cor-batata); font: 600 15px ui-monospace, Menlo, monospace; }
+.planta .nivel rect { fill: var(--cor-batata); }
+.planta .nivel .bolha { fill: #CFE6B8; }
+@media (min-width: 860px) { .hero-grade { grid-template-columns: 1.4fr 1fr; } .planta { display: block; } }
 .sobre { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; color: var(--cor-batata); margin: 0 0 14px; }
 .hero .apoio a { color: var(--cor-batata); font-weight: 600; white-space: nowrap; }
 .hero .sub { font-size: 1.25rem; max-width: 36em; }
@@ -49,18 +56,30 @@ h3 { font-size: 1.5rem; }
 .destaque .btn { margin-top: 8px; }
 /* Etiqueta tipo fita crepe. */
 .etiqueta { display: inline-block; background: #E9D9B4; color: var(--cor-grafite); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; padding: 4px 12px; margin-bottom: 12px; transform: rotate(-1.5deg); box-shadow: 0 1px 0 rgba(31,35,40,.15); }
-.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-.cards li { background: var(--cor-branco); padding: 22px; border-top: 4px solid var(--cor-tijolo); }
-.cards p { margin: 0; }
-.ico-card { width: 36px; height: 36px; color: var(--cor-tijolo); margin-bottom: 8px; }
+/* Serviços em lista, separados por uma régua com marcas de centímetro. */
+.lista-servicos { list-style: none; padding: 0; margin: 8px 0 0; }
+.lista-servicos li { padding: 22px 0 18px; display: grid; gap: 4px;
+  background: linear-gradient(var(--cor-grafite), var(--cor-grafite)) top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--cor-grafite) 0 1px, transparent 1px 12px) top / 100% 8px no-repeat; }
+.lista-servicos h3 { margin: 0; font-size: 1.6rem; }
+.lista-servicos p { margin: 0; }
+@media (min-width: 600px) { .lista-servicos li { grid-template-columns: 14rem 1fr; align-items: baseline; } }
 .nota { margin-top: 28px; font-weight: 600; }
 
-.passos { list-style: none; counter-reset: p; padding: 0; margin: 28px 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.passos li { counter-increment: p; border: 2px solid rgba(255,255,255,.25); padding: 22px; }
-.passos li::before { content: counter(p); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--cor-batata); color: var(--cor-grafite); font: 700 1.4rem var(--fonte-titulo); margin-bottom: 10px; }
-.passos h3 { font-size: 1.4rem; }
-.passos p { margin: 0; }
+/* Passos ligados por uma linha de prumo dourada (vertical no celular, horizontal no PC). */
+.passos { list-style: none; counter-reset: p; padding: 0 0 0 34px; margin: 32px 0; position: relative; display: grid; gap: 26px; }
+.passos::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--cor-batata); }
+.passos::after { content: ""; position: absolute; left: 2px; bottom: -14px; width: 16px; height: 20px; background: var(--cor-batata); clip-path: polygon(30% 0, 70% 0, 100% 45%, 50% 100%, 0 45%); }
+.passos li { counter-increment: p; position: relative; }
+.passos li::before { content: ""; position: absolute; left: -34px; top: 2px; width: 20px; height: 20px; background: var(--cor-grafite); border: 2px solid var(--cor-batata); border-radius: 50%; font-size: 0; }
+.passos h3 { font-size: 1.5rem; margin: 0 0 4px; }
+.passos p { margin: 0; color: #D9D5CD; }
+@media (min-width: 760px) {
+  .passos { padding: 34px 0 0; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .passos::before { left: 0; right: 0; top: 9px; bottom: auto; width: auto; height: 2px; }
+  .passos::after { left: auto; right: -6px; top: 0; bottom: auto; transform: rotate(-90deg); }
+  .passos li::before { left: 0; top: -34px; }
+  }
 .garantia { font-weight: 600; color: var(--cor-batata); }
 
 .bairros { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; margin: 16px 0 24px; font-weight: 600; }
