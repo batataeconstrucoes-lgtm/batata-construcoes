@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F2328">
+  <meta name="description" content="Orçamentos da Batata Construções: monte, gere o PDF e mande pelo WhatsApp, mesmo sem internet.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Orçamentos">
+  <title>Orçamentos · Batata Construções</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../marca/icones/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../marca/icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="../marca/tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="app" tabindex="-1"></main>
+  <nav id="nav" aria-label="Menu">
+    <a href="#/" data-rota="inicio"><span class="ico" aria-hidden="true">&#8962;</span>Início</a>
+    <a href="#/tabela" data-rota="tabela"><span class="ico" aria-hidden="true">R$</span>Preços</a>
+    <a href="#/config" data-rota="config"><span class="ico" aria-hidden="true">&#9881;</span>Configurações</a>
+  </nav>
+  <div id="atualizar" hidden>
+    <span>Tem uma versão nova do app.</span>
+    <button class="btn" id="btn-atualizar" type="button">Atualizar</button>
+  </div>
+  <noscript><p style="padding:24px;font:20px sans-serif">Este app precisa do JavaScript ligado para funcionar.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

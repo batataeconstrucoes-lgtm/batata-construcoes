@@ -1,0 +1,26 @@
+/* Batata Construções: tokens de marca.
+   Fonte única de cores e fontes para site/ e app/. Trocar aqui muda tudo. */
+/* Fontes (Google Fonts) NÃO são importadas aqui, para não bloquear a renderização. Quem usar estas variáveis
+   carrega no <head>:
+   https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap
+   (o app offline usa as fontes de sistema do fallback). */
+
+:root {
+  /* Paleta */
+  --cor-grafite: #1F2328;   /* texto, fundos escuros, logo */
+  --cor-batata:  #E8A33D;   /* dourado batata: destaque, ícones (não usar como cor de texto sobre claro) */
+  --cor-tijolo:  #A8401F;   /* botões, links, detalhes (contraste AA sobre cimento e branco) */
+  --cor-cimento: #EEEAE3;   /* fundo principal */
+  --cor-branco:  #FFFFFF;
+
+  /* Papéis */
+  --cor-primaria:   var(--cor-grafite);
+  --cor-secundaria: var(--cor-tijolo);
+  --cor-destaque:   var(--cor-batata);
+  --cor-texto:      var(--cor-grafite);
+  --cor-fundo:      var(--cor-cimento);
+
+  /* Tipografia */
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --fonte-texto:  "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

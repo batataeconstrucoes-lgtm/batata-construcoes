@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /orcamento/
+
+Sitemap: https://batataeconstrucoes-lgtm.github.io/batata-construcoes/sitemap.xml
