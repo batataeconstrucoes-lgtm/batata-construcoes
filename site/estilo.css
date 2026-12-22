@@ -52,28 +52,26 @@ p { margin: 0 0 1em; }
 .secao { padding: 72px 0; }
 .clara { background: var(--cor-branco); }
 .escura { background: var(--cor-grafite); color: var(--cor-branco); }
-.dupla { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 860px) {
-  .dupla { grid-template-columns: 1.1fr 1fr; gap: 64px; }
-  .dupla.invertida { grid-template-columns: 1fr 1.1fr; }
-}
-.foto { margin: 0; }
-.foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
-.foto figcaption { font-size: .8rem; color: var(--texto-suave); margin-top: 6px; }
-.dupla p { max-width: 32em; }
-
-.servicos { margin: 8px 0 24px; display: grid; gap: 18px; }
-.servicos dt { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
-.servicos dd { margin: 2px 0 0; color: var(--texto-suave); }
 .nota { font-weight: 600; margin: 0; }
-.pedidos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; border-top: 2px solid var(--cor-grafite); }
-@media (min-width: 760px) { .pedidos { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
-.pedidos a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid #CFC8BC; color: var(--texto-suave); text-decoration: none; font-size: 1rem; line-height: 1.35; }
-.pedidos strong { display: block; font: 700 1.6rem/1.1 var(--fonte-titulo); color: var(--cor-grafite); margin-bottom: 2px; }
-.pedidos svg { flex: none; color: var(--verde-wa); }
-.pedidos a:hover strong, .pedidos a:focus-visible strong { color: var(--cor-tijolo); }
 
-/* Passos: é uma sequência de verdade, então leva número. */
+/* serviços: a foto inteira é o botão */
+.servicos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.servicos a { position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 220px; overflow: hidden; border-radius: 4px; color: var(--cor-branco); text-decoration: none; background: var(--cor-grafite); }
+.servicos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.servicos a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,23,27,.94) 0%, rgba(20,23,27,.78) 40%, rgba(20,23,27,.05) 78%); }
+.rotulo { position: relative; z-index: 1; padding: 14px; font-size: .95rem; line-height: 1.3; }
+.rotulo strong { display: block; font: 700 1.75rem/1 var(--fonte-titulo); margin-bottom: 6px; }
+.servicos svg { position: absolute; z-index: 1; top: 10px; right: 10px; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--verde-wa); }
+.servicos a:hover img { transform: scale(1.04); }
+.aviso-fotos { font-size: .85rem; color: var(--texto-suave); margin: 10px 0 24px; }
+@media (min-width: 760px) {
+  .servicos { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .servicos a { min-height: 300px; }
+  .rotulo { padding: 22px; font-size: 1.05rem; }
+  .rotulo strong { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .servicos img { transition: none; } }
+
 .passos { list-style: none; counter-reset: p; padding: 0; margin: 28px 0 0; display: grid; gap: 28px; }
 .passos li { counter-increment: p; color: #D9D5CD; max-width: 22em; }
 .passos li::before { content: counter(p); display: block; font: 700 3rem/1 var(--fonte-titulo); color: var(--cor-batata); margin-bottom: 8px; }

@@ -14,5 +14,5 @@ document.querySelectorAll('#perguntas details').forEach(function (d, _, todos) {
     es.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
     flut.classList.toggle('escondido', visiveis.size > 0);
   });
-  document.querySelectorAll('main .btn').forEach(function (b) { obs.observe(b); });
+  document.querySelectorAll('main .btn, .servicos a').forEach(function (b) { obs.observe(b); });
 })();
