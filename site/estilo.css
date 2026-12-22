@@ -66,6 +66,12 @@ p { margin: 0 0 1em; }
 .servicos dt { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
 .servicos dd { margin: 2px 0 0; color: var(--texto-suave); }
 .nota { font-weight: 600; margin: 0; }
+.pedidos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; border-top: 2px solid var(--cor-grafite); }
+@media (min-width: 760px) { .pedidos { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+.pedidos a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 14px 4px; border-bottom: 1px solid #CFC8BC; color: var(--texto-suave); text-decoration: none; font-size: 1rem; line-height: 1.35; }
+.pedidos strong { display: block; font: 700 1.6rem/1.1 var(--fonte-titulo); color: var(--cor-grafite); margin-bottom: 2px; }
+.pedidos svg { flex: none; color: var(--verde-wa); }
+.pedidos a:hover strong, .pedidos a:focus-visible strong { color: var(--cor-tijolo); }
 
 /* Passos: é uma sequência de verdade, então leva número. */
 .passos { list-style: none; counter-reset: p; padding: 0; margin: 28px 0 0; display: grid; gap: 28px; }
